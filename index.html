@@ -133,8 +133,9 @@ nav button{white-space:nowrap}
 .byline{position:absolute;top:-9px;left:12px;font-size:11px;line-height:1;padding:3px 7px;border-radius:9px;background:#f1e8d3;color:#6d5122}
 #world:not(.mobile) .joined .sibs{bottom:auto;top:-11px}
 #world.mobile .heir .card{flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 11px;gap:11px}#world.mobile .heir .portrait{width:48px;height:48px}#world.mobile .heir .card small{margin-top:3px}#world.mobile .heir .card .kinship{font-size:11px;margin:0 0 2px}
-@media(max-width:730px){.controls{flex-wrap:wrap;justify-content:flex-end;max-width:62vw}.select select{max-width:46vw;text-overflow:ellipsis}}
-@media(max-height:560px){.controls{flex-wrap:nowrap}}</style>
+@media(max-width:560px),(max-width:730px) and (min-height:561px){.bar{flex-wrap:wrap;gap:8px}.bar>div:first-child,.controls{width:100%}#heading{max-width:none}.controls{justify-content:flex-end;margin:0}.controls .select{flex:0 1 215px;min-width:0}.select select{width:100%;font-size:12px;letter-spacing:-.2px;padding:0 20px 0 8px;text-overflow:ellipsis}.controls #downbox{flex-basis:238px}.controls .select i:last-child{right:3px}}
+@media(max-height:560px){.controls{flex-wrap:nowrap}}
+@media(max-height:560px) and (min-width:561px) and (max-width:1000px){.bar{flex-wrap:nowrap;gap:12px}#heading{font-size:20px;max-width:36vw}#count{display:none}.controls{max-width:none;margin:0}.select select{max-width:170px;font-size:12px;text-overflow:ellipsis}}</style>
 </head>
 <body>
 <header>
@@ -585,9 +586,9 @@ function fit(whole=false){
  scale=Math.max(.02,Math.min(1.2,wide/(r-l),high/(b-t)));
  // With descendants on show, keep the cards readable and start at the selected person.
  const least=mobile?.8:.7;
- if(!whole&&below&&scale<least)scale=least;
+ if(!whole&&below&&scale<least)scale=Math.max(scale,mobile?.55:.5,Math.min(least,high/(ry-t+(mobile?80:64))));
  x=(r-l)*scale<=wide+1?w/2-scale*(l+r)/2:mobile?9-scale*l:w/2-scale*rx;
- y=(b-t)*scale<=high+1?top+(high-scale*(b-t))/2-scale*t:(ry-t)*scale<=high*.6?top-scale*t:top+high*.45-scale*ry;
+ y=(b-t)*scale<=high+1?top+(high-scale*(b-t))/2-scale*t:(ry-t+(mobile?80:64))*scale<=high+1?top-scale*t:top+high*.45-scale*ry;
  transform();
 }
 function layers(){
